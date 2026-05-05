@@ -1,0 +1,51 @@
+<div class="card">
+  <div class="card-header"><strong>Browser API key</strong></div>
+  <div class="card-body">
+    <%= form.label :preferred_browser_api_key, 'Browser API key', class: 'form-label' %>
+    <%= form.text_field :preferred_browser_api_key, value: form.object.preferred_browser_api_key, class: 'form-control', placeholder: 'AIza...', autocomplete: 'off' %>
+    <div class="form-text">
+      From <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console → APIs &amp; Services → Credentials</a>.
+      Restrict it to your storefront's HTTP referrers, and to the Maps JavaScript API + Places API only.
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header"><strong>Search filters</strong></div>
+  <div class="card-body grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= form.label :preferred_allowed_countries, 'Allowed countries (ISO-2, comma-separated)', class: 'form-label' %>
+      <%= form.text_field :preferred_allowed_countries, value: form.object.preferred_allowed_countries, class: 'form-control', placeholder: 'ZA,ZW' %>
+      <div class="form-text">Empty = global.</div>
+    </div>
+
+    <div>
+      <%= form.label :preferred_place_type, 'Place type', class: 'form-label' %>
+      <%= form.select :preferred_place_type, [['Address (default)', 'address'], ['Geocode', 'geocode'], ['Establishment', 'establishment']], { selected: form.object.preferred_place_type }, class: 'form-select' %>
+    </div>
+
+    <div>
+      <%= form.label :preferred_language, 'Language (ISO-639)', class: 'form-label' %>
+      <%= form.text_field :preferred_language, value: form.object.preferred_language, class: 'form-control', placeholder: 'en' %>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header"><strong>Where it's enabled</strong></div>
+  <div class="card-body space-y-2">
+    <div class="form-check">
+      <%= form.check_box :preferred_enabled_on_storefront, { class: 'form-check-input', checked: form.object.preferred_enabled_on_storefront != false } %>
+      <%= form.label :preferred_enabled_on_storefront, 'Storefront (recommended)', class: 'form-check-label ms-2' %>
+    </div>
+    <div class="form-check">
+      <%= form.check_box :preferred_enabled_on_admin, { class: 'form-check-input', checked: form.object.preferred_enabled_on_admin } %>
+      <%= form.label :preferred_enabled_on_admin, 'Admin order/customer address forms', class: 'form-check-label ms-2' %>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info mt-4 text-sm">
+  Storefront pulls the browser key + filters from <code>GET /api/v3/store/google_address_autocomplete</code>.
+  See <code>docs/NEXTJS_INTEGRATION.md</code> for the drop-in <code>&lt;AddressAutocomplete&gt;</code> component.
+</div>
